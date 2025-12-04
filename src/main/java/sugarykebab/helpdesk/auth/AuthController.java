@@ -22,16 +22,6 @@ public class AuthController {
 
     private final AuthService authService;
 
-    @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
-        try {
-            var response = authService.register(request);
-            return ResponseHelper.respondCreated(response, "Failed to register user");
-        } catch (RuntimeException e) {
-            return ResponseHelper.respondError(e.getMessage());
-        }
-    }
-
     @PostMapping("/register/admin")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<?> registerAdmin(@RequestBody RegisterRequest request,

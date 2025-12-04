@@ -31,26 +31,6 @@ public class AuthService {
     private final EntityManager entityManager;
     private final PasswordResetTokenRepository tokenRepository;
 
-    public AuthenticationResponse register(RegisterRequest request) {
-        Organization orgRef = entityManager.getReference(Organization.class, request.getOrgID());
-
-        var user = AppUser.builder()
-                .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
-                .firstName(request.getFirstname())
-                .lastName(request.getLastname())
-                .org(orgRef)
-                .role(request.getRole())
-                .build();
-
-
-
-        appUserRepository.save(user);
-        var jwtToken= jwtService.generateToken(new AppUserDetail(user));
-        return AuthenticationResponse.builder().token(jwtToken).build();
-
-    }
-
     public AuthenticationResponse authenticate(AuthRequest request) {
         System.out.println("working");
         try {
@@ -142,11 +122,11 @@ public class AuthService {
     }
 
     public AuthenticationResponse registerAdmin(RegisterRequest request, AppUser admin) {
-        System.out.println("hello");
+
         if (admin.getOrg() == null) {
             throw new RuntimeException("Admin has no organization assigned");
         }
-        System.out.println("hello1");
+
         var user = AppUser.builder()
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
